@@ -105,6 +105,7 @@ Similarly, provided a channel `$channel`, `$channel.Name` gives the name of the 
 | .Channel.IsForum              | Whether the channel is a forum channel.                                                                                                                             |
 | .Channel.IsPrivate            | Whether the channel is created for DM.                                                                                                                              |
 | .Channel.IsThread             | Whether the channel is a thread.                                                                                                                                    |
+| .Channel.Link                 | A link to the channel, in the form `https://discord.com/channels/<server id>/<channel id>`.                                                                         |
 | .Channel.Mention              | Mentions the channel object.                                                                                                                                        |
 | .Channel.Name                 | The name of the channel.                                                                                                                                            |
 | .Channel.NSFW                 | Outputs whether this channel is NSFW or not.                                                                                                                        |
@@ -884,12 +885,13 @@ Retrieving specific element inside _templates.Sdict_ is by indexing its key.
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sdict "key1" value1 "key2" value2 ...` | Like `dict` function, creating a _templates.SDict_ type map, key must be of type _string_. Can be used for example in `cembed`. If only one argument is passed to `sdict` function having type _map[string]interface{};_ for example .ExecData and data retrieved from database can be of such type if `sdict` was used, it is converted to a new _sdict_.Example: `sdict "one" 1 "two" 2 "three" (cslice 3 4) "five" 5.5` returns unordered `map[five:5.5 one:1 three:[3 4] two:2]`, having length of four and index positions are its keys. Notice that thanks to type _interface{}_ value, _templates.SDict_ elements' inherent type does not change. |
 
-| Method           | Description                                                                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| .Del "key"       | Deletes given key from _sdict_.                                                                                                              |
-| .Get "key"       | Retrieves given key from _sdict_.                                                                                                            |
-| .HasKey "key"    | Returns _bool_ true/false regarding whether the key is set or not e.g. `{{(sdict "YAGPDB" "is cool").HasKey "YAGPDB"}}` would return `true`. |
-| .Set "key" value | Changes/sets given key to a new value or creates new one, if no such key exists in _sdict_.                                                  |
+| Method           | Description                                                                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| .Del "key"       | Deletes given key from _sdict_.                                                                                                                       |
+| .Get "key"       | Retrieves given key from _sdict_.                                                                                                                     |
+| .HasKey "key"    | Returns _bool_ true/false regarding whether the key is set or not e.g. `{{(sdict "YAGPDB" "is cool").HasKey "YAGPDB"}}` would return `true`.          |
+| .Merge other     | Copies every key of another _sdict_ into this one, overwriting keys that already exist. Changes the _sdict_ in place rather than returning a new one. |
+| .Set "key" value | Changes/sets given key to a new value or creates new one, if no such key exists in _sdict_.                                                           |
 
 ```yag
 Creating sdict: {{ $x := sdict "color1" "green" "color2" "red" }} **{{ $x }}**

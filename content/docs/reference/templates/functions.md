@@ -2623,6 +2623,7 @@ Please see [Associated Templates](/docs/reference/templates/syntax-and-data#asso
 ```
 
 Executes the given command with the provided (optional) arguments as the triggering user and returns the response.
+For a custom command triggered by an interaction, such as a slash command, button, or context menu, the triggering user is the member who used that interaction.
 
 This will not work for commands which have their response marked as a manual response, i.e. `/fun wouldyourather` and `/poll`.
 

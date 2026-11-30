@@ -21,7 +21,8 @@ To add a new feed simply copy the RSS feed URL and paste it into the "Feed URL" 
 Optionally select a role to mention when a new post is made, or `@everyone`.
 Then, click "Add" to add the feed to your server.
 
-Due to the polling nature of RSS, new posts may take up to 5 minutes to appear in your server.
+Due to the polling nature of RSS, new posts may take up to a minute to appear in your server.
+A feed that keeps failing is retried less and less often, starting at every 5 minutes and backing off to every 2 hours.
 
 ## Managing RSS Feeds
 

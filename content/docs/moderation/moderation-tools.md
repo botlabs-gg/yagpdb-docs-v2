@@ -51,6 +51,15 @@ These commands are:
 - **Giverole/Takerole commands** (**7**) toggle the [`/giverole`](/docs/core/all-commands#giverole) and
   [`/removerole`](/docs/core/all-commands#removerole) commands.
 
+{{< callout context="note" title="Note: Giverole Cannot Escalate Permissions" icon="outline/info-circle" >}}
+
+`/giverole` refuses to hand out a role carrying permissions the invoker does not already have themselves.
+Because the command does not require Manage Roles, this stops it being used to grant more power than the person running it holds.
+
+Giving someone a role also cancels any pending timed removal of that role for them, so re-granting a role undoes an earlier temporary assignment rather than racing with it.
+
+{{< /callout >}}
+
 ### Unban/Unmute Logging
 
 When the `/unban` / `/unmute` commands are used, YAGPDB will log their usage to the [mod log](#mod-channels) similarly to the other moderation commands.

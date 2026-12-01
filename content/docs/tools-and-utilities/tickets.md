@@ -18,7 +18,15 @@ Make sure that the bot has permission to manage channels in the category you wan
 ## Commands
 
 See the [Commands](/docs/core/all-commands/#tickets-) page for a listing of all commands.
-By default, we impose no restrictions on who can run these commands, though it may be pertinent to restrict sensitive commands such as the `/tickets close` command to staff members using [Command overrides](/docs/core/command-settings).
+
+Managing an existing ticket is restricted to **ticket staff**, meaning anyone with one of your [mod](#mod-roles) or [admin](#admin-roles) roles, or the Manage Channels permission.
+That covers `/tickets adduser`, `/tickets removeuser`, and `/tickets rename`.
+`/tickets close` additionally allows the member who opened the ticket to close their own.
+`/tickets adminsonly` goes further and requires a ticket admin, meaning an admin role, Manage Server, or Administrator.
+
+These commands also only work inside a ticket channel.
+Anyone can still open a ticket with `/tickets open`, and `/tickets menucreate` is used outside a ticket.
+You can narrow things further with [command overrides](/docs/core/command-settings).
 
 ## Configuration
 

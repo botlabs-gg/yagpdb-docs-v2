@@ -428,6 +428,33 @@ A `componentBuilder` can be stored with [`dbSet`](/docs/custom-commands/database
 
 Values nested too deeply to store are rejected with `componentBuilder value is nested too deeply to store`.
 
+### componentBuilder.Set
+
+Replace the component carrying a given custom ID.
+
+```yag
+{{ $cb.Set <custom id> <component> }}
+```
+
+Parameters:
+
+- `custom id` – The custom ID of the component to replace.
+- `component` – The component to put in its place.
+
+This is how you change one button or menu on a message without rebuilding the whole layout, and it is the only
+way to change the button attached to a section.
+
+### componentBuilder.Del
+
+Remove the component carrying a given custom ID.
+
+```yag
+{{ $cb.Del <custom id> }}
+```
+
+A section's button cannot be removed this way, because a section requires one; replace it with
+[componentBuilder.Set](#componentbuilderset) instead.
+
 ### componentBuilder.Get
 
 Retrieve components stored under a key.

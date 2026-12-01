@@ -65,6 +65,7 @@ Limits on the custom commands that register themselves with Discord.
   Each reaction removed counts towards the limit.
 - **editChannelName/Topic:** 10 calls per CC -> counter key "edit_channel"
 - **regex cache limit:** 10 (this means you cant have more than 10 different regexes on a CC)
+- **Regex complexity:** a single regex may compile to at most 100,000 instructions, and all regexes in one execution to 200,000 in total. Long word lists are fine; deeply nested or heavily repeated patterns are what hit this.
 - **onlineCount:** 1 call per cc -> counter key "online_users"
 - **onlineCountBots:** 1 call per cc -> counter key "online_bots"
 - **editNickname:** 2 calls per cc -> counter key "edit_nick"

@@ -832,7 +832,7 @@ Note that this performs a shallow copy, not a deep copy - if you want the latter
 
 {{< /callout >}}
 
-### templates.Slice
+### templates.Slice{#templates-slice}
 
 `templates.Slice` - This is a custom composite data type defined using an underlying data type _\[]interface{}_.
 It is of kind _slice_ (similar to _array_) having _interface{}_ type as its value and can be initialized using `cslice` function.

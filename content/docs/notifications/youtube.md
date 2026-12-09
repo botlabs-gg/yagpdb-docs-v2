@@ -96,13 +96,12 @@ The default response is the following code:
 {{.ChannelName}} published a new video! {{.URL}}
 ```
 
-You can customize this message to your liking, but bear in mind that using a custom announcement message will override the default announcement's mention settings *for all channels*, therefore you will have to implement this logic by yourself.
-Refer to the [mentions functions](https://help.yagpdb.xyz/docs/reference/templates/functions/#mentions) for more information.
+You can customize this message to your liking, but bear in mind that it replaces the default announcement *for all feeds on the server*, not just one.
 
-{{< callout context="danger" title="Danger: Custom Announcement Overrides Settings" icon="outline/alert-octagon" >}}
+{{< callout context="caution" title="Warning: Mentions Are Not Added for You" icon="outline/alert-triangle" >}}
 
-Using a custom announcement message will override the default announcement's mention settings for all channels.
-Really.
+A custom announcement only mentions what it actually outputs, so each feed's **Mention Roles** and **Mention Everyone** settings no longer add a mention on their own.
+Output `{{ .Mentions }}` somewhere in your message to keep honoring them, or write your own logic with the [mentions functions](/docs/reference/templates/functions#mentions).
 
 {{< /callout >}}
 
@@ -121,5 +120,16 @@ In addition to the standard context data available to all custom commands, we pr
 - `{{ .VideoDurationSeconds }}`: Duration of video in seconds.
 - `{{ .Video }}`: Data of the video as available in the [YouTube API][video-yt-api].
 - `{{ .URL }}`: Video URL.
+- `{{ .Mentions }}`: The feed's mention settings rendered as mentions, empty when it has none.
+- `{{ .IsTest }}`: True when the message was produced by **Send test**, false for a real announcement.
 
 [video-yt-api]: https://pkg.go.dev/google.golang.org/api/youtube/v3#Video
+
+### Testing Your Announcement
+
+Pick a feed under **Test with feed** and click **Send test** to run the message currently in the box against that channel's latest video.
+You do not have to save first, so you can try a draft before committing to it.
+The result is posted to the feed's channel, and mentions in it ping exactly as a real announcement would, so test somewhere quiet.
+
+Tests are limited to one every 10 seconds per server.
+If the template fails to run, the error is posted to the same channel instead of the message.

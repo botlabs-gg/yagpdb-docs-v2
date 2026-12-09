@@ -46,6 +46,11 @@ You can customize both messages in the Verification page on the control panel.
 Verification scripts provide `.Link` as additional dot context data.
 This is the unique verification link the user must visit to verify.
 
+Each message box has a **Send test to your DMs** button, which runs whatever is currently in that box with you as the user and sends the result to your DMs.
+You do not have to save first, so you can try a draft before committing to it.
+The `.Link` it passes is a placeholder that does not verify anyone.
+Tests are limited to one every 10 seconds per server.
+
 {{< callout context="danger" title="Danger: DMs may not be Received" icon="outline/alert-octagon" >}}
 
 If a user has disabled DMs from server members by default, upon joining your server YAGPDB will fail to send a verification DM to the user.

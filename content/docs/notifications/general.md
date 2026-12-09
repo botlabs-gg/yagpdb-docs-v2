@@ -33,3 +33,15 @@ Choose what channel you want the bot to announce the topic change from a specifi
 Custom command templates are supported for usage in all the notification feeds provided.
 
 {{< /callout >}}
+
+### Testing Your Messages
+
+Join and leave messages each have a paper plane button next to the message box, and the DM message has a **Send test to your DMs** button.
+Each one runs that exact message with you standing in for the member who joined or left.
+
+Join and leave tests are posted to the channel the message is configured for, and mentions in them ping for real, so test somewhere quiet.
+The DM message is sent to you directly.
+
+Since YAGPDB picks one message at random from all the ones you have configured, the test button runs the message it sits next to rather than a random one.
+
+Tests are limited to one every 10 seconds per server.

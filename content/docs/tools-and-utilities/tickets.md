@@ -113,3 +113,8 @@ Please describe the reasoning for opening this ticket, include any information y
 ```
 
 The user-provided reason for opening this ticket is available under the `{{ .Reason }}` template data.
+
+Click **Send test** below the checkboxes to try out the message currently in the box, with you as the ticket author and a sample reason.
+You do not have to save first, so you can try a draft before committing to it.
+It is posted to the [Ticket Status Updates](#ticket-status-updates) channel rather than opening a real ticket, so that channel has to be set first.
+Tests are limited to one every 10 seconds per server.

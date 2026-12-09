@@ -278,7 +278,7 @@ Shows a custom command specified by id, trigger, or name, or lists them all
 ```txt
 [-file file:Switch - Send responses in file]
 [-color color:Switch - Use syntax highlighting (Go)]
-[-raw raw:Switch - Force raw output]
+[-raw raw:Switch - Force raw output, sends the command list as a markdown table file]
 [-page page:Whole number - Page of the command list to show]
 ```
 

@@ -23,7 +23,7 @@ In previous chapters, for instance, we represented the fields of an embed as a s
 
 For available operations on slices, please refer to [our template documentation][docs-slices].
 
-[docs-slices]: /docs/reference/templates/syntax-and-data/#templatesslice
+[docs-slices]: /docs/reference/templates/syntax-and-data/#templates-slice
 
 {{< callout context="tip" title="Tip: Truthiness of Empty Slices" icon="outline/rocket" >}}
 

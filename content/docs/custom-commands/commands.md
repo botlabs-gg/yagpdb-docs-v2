@@ -69,6 +69,22 @@ The commands page lists the commands (**2**) in the selected group (**6**).
 They are ordered by [ID](#id-and-name) and display their name (if set), [trigger type](#trigger-types), and trigger text (if applicable).
 You can expand the command by clicking on it, which displays the full command response.
 
+### Searching and Filtering
+
+The search box above the list searches **every group**, not just the one you are viewing.
+It matches, case-insensitively, against a command's trigger text, its [name](#id-and-name), and the description of a [slash command](#slash-command).
+It does not search the command's response.
+
+Next to it, the **Filters** button opens a dialog with three more narrowings, which combine with the search box and with each other:
+
+- **Trigger type**: restrict the list to particular [trigger types](#trigger-types), grouped by what they react to (message content, timed, interactions, and so on). Interval triggers are split into hourly and minute intervals, since the dashboard treats them as separate kinds.
+- **Status**: show only enabled or only disabled commands.
+- **Last run on or after** and **Last run before**: restrict by when the command last ran, which is a quick way to find commands nobody has triggered in months.
+
+Every active filter appears as a chip above the list, and each chip has an x that removes just that one.
+**Clear all** removes them all at once.
+Because the filters live in the page URL, a filtered view can be bookmarked or shared with other admins.
+
 ### Enable or Disable a Command
 
 Each command in the list carries a switch that turns it on or off without opening the editor.

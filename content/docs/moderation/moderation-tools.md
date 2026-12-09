@@ -51,6 +51,15 @@ These commands are:
 - **Giverole/Takerole commands** (**7**) toggle the [`/giverole`](/docs/core/all-commands#giverole) and
   [`/removerole`](/docs/core/all-commands#removerole) commands.
 
+{{< callout context="note" title="Note: Giverole Cannot Escalate Permissions" icon="outline/info-circle" >}}
+
+`/giverole` refuses to hand out a role carrying permissions the invoker does not already have themselves.
+Because the command does not require Manage Roles, this stops it being used to grant more power than the person running it holds.
+
+Giving someone a role also cancels any pending timed removal of that role for them, so re-granting a role undoes an earlier temporary assignment rather than racing with it.
+
+{{< /callout >}}
+
 ### Unban/Unmute Logging
 
 When the `/unban` / `/unmute` commands are used, YAGPDB will log their usage to the [mod log](#mod-channels) similarly to the other moderation commands.
@@ -134,6 +143,16 @@ Additional template dot context data is available for Moderation Actions:
 
 [user object]: /docs/reference/templates/syntax-and-data#user
 [time.Duration format]: /docs/reference/templates/syntax-and-data#time
+
+Each of these message boxes has a **Send test to your DMs** button underneath it.
+It runs whatever is currently in the box, with you as both the author and the punished member, and DMs you the result.
+You do not have to save first, so you can try a draft before committing to it.
+
+The test fills in the context data a real punishment of that kind would carry: a sample reason, your configured default mute or timeout duration, and a warning ID of `1` for the warn message.
+Ban tests include the appeal link and the **Appeal Ban** button when [ban appeals](#ban-appeals) are set up.
+If the template fails to run, the error is DM'd to you instead of the message.
+
+Tests are limited to one every 10 seconds per server.
 
 {{< callout context="danger" title="Danger: Template Execution Errors" icon="outline/alert-octagon" >}}
 

@@ -41,6 +41,10 @@ The streaming announcements accept most templates, but have some additional spec
 - `{{ .StreamTitle }}` outputs the stream title.
 - `{{ .User.Username }}` outputs the Discord username of the person who is streaming.
 
+Click **Send test** below the message box to post it in the announce channel with you as the streamer, using your current stream if you happen to be live.
+Mentions in it ping for real, so test somewhere quiet.
+Tests are limited to one every 10 seconds per server.
+
 ### Game Regex
 
 Use regex to filter out games to post announcements and assign roles for specific games.

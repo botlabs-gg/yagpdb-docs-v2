@@ -20,6 +20,20 @@ Only one trigger has to be met for a rule to trigger — that is, the triggers a
 Triggers that inspect message text look at the content of any forwarded messages as well as the message's own text.
 Use the [Ignore messages with forwards](/docs/moderation/advanced-automoderator/conditions#ignore-messages-with-forwards) condition if you would rather a rule skipped those.
 
+### Check Extra Text
+
+By default a trigger only reads what the member actually typed.
+Several text-based triggers offer a **Check extra text** option that widens this to everything else carried on the message:
+
+- Embeds, including link previews, covering the title, description, fields, author, footer and link.
+- Poll questions and answers.
+- The text, button labels and links of message components.
+
+Embeds and components inside forwarded messages are included too.
+The option is available on **Server invites**, **Any link**, **Website denylist** and **allowlist**, **Word denylist** and **allowlist**, **Message matches Regex** and its inverse, **Flagged Scam links**, and **Google flagged bad links**.
+
+It is worth turning on where someone could otherwise hide a link or a banned word inside an embed they posted through another bot, and worth leaving off if your rule is meant to judge only what the member typed.
+
 ### List of Triggers
 
 Following is a list of all available triggers, in the order they appear on the control panel.
@@ -78,6 +92,8 @@ This trigger will fire when a message contains any word from the specified list.
 
 - **Also match visually similar characters**<br>
     Whether to also match visually similar characters, like `Ĥéĺĺó`. (Default: off)
+
+The reason recorded for the resulting action names the word that matched and the list it came from, so a mod log entry reads like ``Triggered rule: No slurs (`Word denylist`: `badword` in list `Slurs`)``.
 
 #### Word allowlist
 

@@ -69,6 +69,29 @@ The commands page lists the commands (**2**) in the selected group (**6**).
 They are ordered by [ID](#id-and-name) and display their name (if set), [trigger type](#trigger-types), and trigger text (if applicable).
 You can expand the command by clicking on it, which displays the full command response.
 
+### Searching and Filtering
+
+The search box above the list searches **every group**, not just the one you are viewing.
+It matches, case-insensitively, against a command's trigger text, its [name](#id-and-name), and the description of a [slash command](#slash-command).
+It does not search the command's response.
+
+Next to it, the **Filters** button opens a dialog with three more narrowings, which combine with the search box and with each other:
+
+- **Trigger type**: restrict the list to particular [trigger types](#trigger-types), grouped by what they react to (message content, timed, interactions, and so on). Interval triggers are split into hourly and minute intervals, since the dashboard treats them as separate kinds.
+- **Status**: show only enabled or only disabled commands.
+- **Last run on or after** and **Last run before**: restrict by when the command last ran, which is a quick way to find commands nobody has triggered in months.
+
+Every active filter appears as a chip above the list, and each chip has an x that removes just that one.
+**Clear all** removes them all at once.
+Because the filters live in the page URL, a filtered view can be bookmarked or shared with other admins.
+
+### Enable or Disable a Command
+
+Each command in the list carries a switch that turns it on or off without opening the editor.
+A disabled command keeps its response and settings but does not run.
+
+This is the quickest way to take a misbehaving command out of service, and it is also how you free up a slot when you are at the [slash command](#slash-command) or [context menu](#user-context-menu) limit, since only enabled commands are registered with Discord.
+
 ### Delete a Command
 
 Deleting a custom command (**4**) will **permanently** delete the command after confirmation.
@@ -578,7 +601,7 @@ Context menu commands have **no description and no options**.
 | ----------------------- | ----------------------------------------------------------------------------------------------- |
 | `.CommandType`          | `"user"` for this trigger type.                                                                 |
 | `.TargetUser`           | The user that was right-clicked.                                                                |
-| `.TargetMember`         | The member object for the right-clicked user.                                                   |
+| `.TargetMember`         | The member object for the right-clicked user, or `nil` if they are not in the server.           |
 | `.Author`               | The user who invoked the command.                                                               |
 | `.CommandName` / `.Cmd` | The command name that was run.                                                                  |
 | `.IsContextMenuCommand` | `true` when the command was triggered by a context menu command.                                |
@@ -611,7 +634,7 @@ It behaves identically to the [User Context Menu](#user-context-menu) trigger --
 | `.CommandType`          | `"message"` for this trigger type.                                                              |
 | `.Message`              | The message that was right-clicked.                                                             |
 | `.TargetUser`           | The author of the right-clicked message.                                                        |
-| `.TargetMember`         | The member object for the message author.                                                       |
+| `.TargetMember`         | The member object for the message author, or `nil` if they are no longer in the server.         |
 | `.Author`               | The user who invoked the command.                                                               |
 | `.CommandName` / `.Cmd` | The command name that was run.                                                                  |
 | `.IsContextMenuCommand` | `true` when the command was triggered by a context menu command.                                |

@@ -25,15 +25,15 @@ The expiry time of a violation is between 0 ("never") and 44640 minutes (31 days
 Within each rule, you can configure after how many violations a given punishment will be issued, be that a mute, kick, or ban.
 Setting a threshold to 0 will disable that punishment.
 
-### Ignored Role
+### Ignored Roles
 
-You can specify one role on a per-rule basis that will be ignored by that rule.
-This is useful for exempting moderators from certain rules, for example.
+You can specify any number of roles on a per-rule basis that will be ignored by that rule.
+A member holding any one of them is exempt, which is useful for exempting moderators from certain rules, for example.
 If you do not specify an ignored role, the rule will apply to all users, including admins and the server owner.
 
 ### Ignored Channels
 
-Just like the ignored role, you can specify multiple channels that will be ignored by a rule.
+Just like the ignored roles, you can specify multiple channels that will be ignored by a rule.
 This may be useful for e.g. a testing channel where you want to allow certain behavior that would otherwise be disallowed.
 
 ### Rules

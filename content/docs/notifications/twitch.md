@@ -52,3 +52,21 @@ The default announcement message is:
 - `{{ .Game }}` - The game/category of the stream
 - `{{ .IsLive }}` - Whether the stream is currently live (always true for live announcements, false for VOD announcements)
 - `{{ .VODUrl }}` - The URL of the VOD (only available for VOD announcements)
+- `{{ .Mentions }}` - The feed's mention settings rendered as mentions, empty when it has none
+- `{{ .IsTest }}` - `true` when the message was produced by **Send test**, `false` for a real announcement
+
+{{< callout context="caution" title="Warning: Mentions Are Not Added for You" icon="outline/alert-triangle" >}}
+
+A custom announcement only mentions what it actually outputs, so each feed's **Mention Roles** and **Mention Everyone** settings no longer add a mention on their own.
+Output `{{ .Mentions }}` somewhere in your message to keep honoring them.
+
+{{< /callout >}}
+
+### Testing Your Announcement
+
+Pick a feed under **Test with feed**, choose whether to render it as **Going live** or **Going offline (VOD)**, and click **Send test**.
+The message currently in the box runs with that channel's current details and is posted to the feed's channel, with mentions pinging exactly as a real announcement would, so test somewhere quiet.
+You do not have to save first, so you can try a draft before committing to it.
+
+Tests are limited to one every 10 seconds per server.
+If the template fails to run, the error is posted to the same channel instead of the message.

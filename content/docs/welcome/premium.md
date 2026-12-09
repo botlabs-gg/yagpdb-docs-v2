@@ -22,6 +22,7 @@ A premium server unlocks the following benefits:
 ### Autorole
 
 - Enables retroactively applying a role to all members of a server.
+- Increase the number of [roles assigned automatically](/docs/roles/autorole#multiple-autoroles) from 1 to 5 (`MaxAutorolesPremium`).
 
 ### Bulk Role
 
@@ -72,10 +73,21 @@ A premium server unlocks the following benefits:
 
 - Increase maximum Reddit feeds per guild from 100 to 1000 (`GuildMaxFeedsPremium`).
 
+### RSS
+
+- Increase maximum RSS feeds per guild from 2 to 10.
+- Replace the built-in post announcement with your own [custom announcement](/docs/notifications/rss#custom-announcements) template.
+
 ### Rolemenu
 
 - When a role group is in single mode, remove a user's reactions from other roles when self-assigning a new role in the
   group. **DISABLED ON OFFICIAL INSTANCE**
+
+### Server Preview
+
+- Claim a custom link such as `yagpdb.xyz/s/mycoolserver` in place of the server ID one.
+- Set an accent color, add custom text and up to 3 extra link buttons, and hide the "Powered by" line.
+  See [Server Preview](/docs/tools-and-utilities/server-preview#customization).
 
 ### Soundboard
 

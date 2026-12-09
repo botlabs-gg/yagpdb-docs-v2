@@ -1328,6 +1328,423 @@ Returns the square root of X as a floating-point number.
 Subtracts the provided numbers from each other.
 Detects the first number's type and returns the result accordingly.
 
+### Trigonometry
+
+Angles are measured in radians, and every function here returns a floating-point number.
+An argument that is not a number returns `NaN`.
+
+#### sin
+
+```yag
+{{ $result := sin x }}
+```
+
+Returns the sine of X.
+
+#### cos
+
+```yag
+{{ $result := cos x }}
+```
+
+Returns the cosine of X.
+
+#### tan
+
+```yag
+{{ $result := tan x }}
+```
+
+Returns the tangent of X.
+
+#### asin
+
+```yag
+{{ $result := asin x }}
+```
+
+Returns the arcsine of X, in the range `[-pi/2, pi/2]`.
+Returns `NaN` if X is outside `[-1, 1]`.
+
+#### acos
+
+```yag
+{{ $result := acos x }}
+```
+
+Returns the arccosine of X, in the range `[0, pi]`.
+Returns `NaN` if X is outside `[-1, 1]`.
+
+#### atan
+
+```yag
+{{ $result := atan x }}
+```
+
+Returns the arctangent of X, in the range `[-pi/2, pi/2]`.
+
+#### atan2
+
+```yag
+{{ $result := atan2 y x }}
+```
+
+Returns the arctangent of `y/x`, using the signs of both arguments to pick the correct quadrant.
+The result is in the range `[-pi, pi]`.
+
+### Hyperbolic Functions
+
+As with [trigonometry](#trigonometry), these take and return floating-point numbers, and a non-numeric argument returns `NaN`.
+
+#### sinh
+
+```yag
+{{ $result := sinh x }}
+```
+
+Returns the hyperbolic sine of X.
+
+#### cosh
+
+```yag
+{{ $result := cosh x }}
+```
+
+Returns the hyperbolic cosine of X.
+
+#### tanh
+
+```yag
+{{ $result := tanh x }}
+```
+
+Returns the hyperbolic tangent of X.
+
+#### asinh
+
+```yag
+{{ $result := asinh x }}
+```
+
+Returns the inverse hyperbolic sine of X.
+
+#### acosh
+
+```yag
+{{ $result := acosh x }}
+```
+
+Returns the inverse hyperbolic cosine of X.
+Returns `NaN` if X is less than `1`.
+
+#### atanh
+
+```yag
+{{ $result := atanh x }}
+```
+
+Returns the inverse hyperbolic tangent of X.
+Returns `NaN` if X is outside `[-1, 1]`.
+
+### Exponents and Logarithms
+
+See also [log](#log), which takes an arbitrary base, and [pow](#pow).
+
+#### exp
+
+```yag
+{{ $result := exp x }}
+```
+
+Returns `e` raised to the power of X.
+
+#### exp2
+
+```yag
+{{ $result := exp2 x }}
+```
+
+Returns `2` raised to the power of X.
+
+#### expm1
+
+```yag
+{{ $result := expm1 x }}
+```
+
+Returns `e` raised to the power of X, minus one.
+This keeps its accuracy when X is very close to zero, where `sub (exp x) 1` would lose it.
+
+#### log2
+
+```yag
+{{ $result := log2 x }}
+```
+
+Returns the base-2 logarithm of X.
+
+#### log10
+
+```yag
+{{ $result := log10 x }}
+```
+
+Returns the base-10 logarithm of X.
+
+#### log1p
+
+```yag
+{{ $result := log1p x }}
+```
+
+Returns the natural logarithm of `1 + x`.
+This keeps its accuracy when X is very close to zero, where `log (add 1 x)` would lose it.
+
+#### logb
+
+```yag
+{{ $result := logb x }}
+```
+
+Returns the binary exponent of X as a floating-point number.
+
+#### ilogb
+
+```yag
+{{ $result := ilogb x }}
+```
+
+Returns the binary exponent of X as a whole number.
+
+#### ldexp
+
+```yag
+{{ $result := ldexp frac exp }}
+```
+
+Returns `frac` multiplied by `2` raised to the power of `exp`, which reverses [frexp](#frexp).
+
+#### frexp
+
+```yag
+{{ $result := frexp x }}
+```
+
+Breaks X into a fraction and a power of two.
+Returns a [slice](/docs/reference/templates/syntax-and-data#templates-slice) of two values: the fraction, in the range `[0.5, 1)`, and the exponent, so that `x` equals `frac * 2^exp`.
+
+```yag
+{{ $parts := frexp 8 }}
+{{ index $parts 0 }} {{/* 0.5 */}}
+{{ index $parts 1 }} {{/* 4 */}}
+```
+
+### Rounding and Decomposition
+
+See also [round](#round), [roundCeil](#roundceil), [roundEven](#roundeven), and [roundFloor](#roundfloor).
+
+#### trunc
+
+```yag
+{{ $result := trunc x }}
+```
+
+Returns X with its fractional part removed, rounding toward zero.
+
+#### modf
+
+```yag
+{{ $result := modf x }}
+```
+
+Splits X into its whole and fractional parts.
+Returns a [slice](/docs/reference/templates/syntax-and-data#templates-slice) of two values, both carrying the sign of X.
+
+```yag
+{{ $parts := modf -3.75 }}
+{{ index $parts 0 }} {{/* -3 */}}
+{{ index $parts 1 }} {{/* -0.75 */}}
+```
+
+#### remainder
+
+```yag
+{{ $result := remainder x y }}
+```
+
+Returns the IEEE 754 remainder of X divided by Y.
+Unlike [mod](#mod), this rounds the quotient to the nearest whole number rather than toward zero, so the result may have either sign.
+
+#### dim
+
+```yag
+{{ $result := dim x y }}
+```
+
+Returns `x - y` when that is positive, and `0` otherwise.
+
+#### hypot
+
+```yag
+{{ $result := hypot x y }}
+```
+
+Returns the square root of `x*x + y*y`, computed without overflowing on large inputs.
+
+#### fma
+
+```yag
+{{ $result := fma x y z }}
+```
+
+Returns `x*y + z`, rounded once at the end rather than after the multiplication.
+
+#### copySign
+
+```yag
+{{ $result := copySign x y }}
+```
+
+Returns the magnitude of X with the sign of Y.
+
+#### nextAfter
+
+```yag
+{{ $result := nextAfter x y }}
+```
+
+Returns the next floating-point number representable after X in the direction of Y.
+
+### Special Functions
+
+#### erf
+
+```yag
+{{ $result := erf x }}
+```
+
+Returns the error function of X.
+
+#### erfc
+
+```yag
+{{ $result := erfc x }}
+```
+
+Returns the complementary error function of X, which is `1 - erf x` computed without losing accuracy for large X.
+
+#### erfInv
+
+```yag
+{{ $result := erfInv x }}
+```
+
+Returns the inverse of [erf](#erf).
+
+#### erfcInv
+
+```yag
+{{ $result := erfcInv x }}
+```
+
+Returns the inverse of [erfc](#erfc).
+
+#### gamma
+
+```yag
+{{ $result := gamma x }}
+```
+
+Returns the gamma function of X.
+
+#### lgamma
+
+```yag
+{{ $result := lgamma x }}
+```
+
+Returns a [slice](/docs/reference/templates/syntax-and-data#templates-slice) of two values: the natural logarithm of the absolute value of `gamma x`, and the sign of `gamma x` as `1` or `-1`.
+Use this instead of [gamma](#gamma) when the result would otherwise be too large to represent.
+
+#### j0
+
+```yag
+{{ $result := j0 x }}
+```
+
+Returns the Bessel function of the first kind of order zero.
+
+#### j1
+
+```yag
+{{ $result := j1 x }}
+```
+
+Returns the Bessel function of the first kind of order one.
+
+#### jn
+
+```yag
+{{ $result := jn n x }}
+```
+
+Returns the Bessel function of the first kind of order N.
+N must be between `-1000` and `1000`, and anything else raises an error.
+
+#### y0
+
+```yag
+{{ $result := y0 x }}
+```
+
+Returns the Bessel function of the second kind of order zero.
+
+#### y1
+
+```yag
+{{ $result := y1 x }}
+```
+
+Returns the Bessel function of the second kind of order one.
+
+#### yn
+
+```yag
+{{ $result := yn n x }}
+```
+
+Returns the Bessel function of the second kind of order N.
+N must be between `-1000` and `1000`, and anything else raises an error.
+
+### Number Checks
+
+#### isNaN
+
+```yag
+{{ $result := isNaN x }}
+```
+
+Reports whether X is `NaN`, the value math functions return when there is no meaningful answer.
+Comparing a value to `NaN` with `eq` never matches, not even against another `NaN`, so use this instead.
+
+#### isInf
+
+```yag
+{{ $result := isInf x [sign] }}
+```
+
+Reports whether X is an infinity.
+A positive `sign` checks for positive infinity only and a negative one for negative infinity only.
+Omitting it, or passing `0`, matches either.
+
+#### signBit
+
+```yag
+{{ $result := signBit x }}
+```
+
+Reports whether X is negative, including negative zero.
+
 ---
 
 ## Member
@@ -2623,6 +3040,7 @@ Please see [Associated Templates](/docs/reference/templates/syntax-and-data#asso
 ```
 
 Executes the given command with the provided (optional) arguments as the triggering user and returns the response.
+For a custom command triggered by an interaction, such as a slash command, button, or context menu, the triggering user is the member who used that interaction.
 
 This will not work for commands which have their response marked as a manual response, i.e. `/fun wouldyourather` and `/poll`.
 

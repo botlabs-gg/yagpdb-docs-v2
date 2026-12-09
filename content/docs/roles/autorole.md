@@ -23,8 +23,9 @@ Discord's in-built new member verification only works on members with no roles, 
 
 The different parameters you can set up on this site are:
 
-- **Automatically assign members this role**: Select the role that you want to bot to auto assign (only one role can be
-  auto assigned).
+- **Automatically assign members this role**: Select the role that you want the bot to auto assign.
+  A server without premium can pick one role here.
+  With [premium](/docs/welcome/premium), the field reads **Automatically assign members these roles (up to 5)** and accepts up to five.
 - **Minutes of membership required for role**: Requires that a member must be on the server for `x` minutes before
   assigning the role.
 - **Require one of these roles to be present on the member**: If a person does not have one of the following roles on
@@ -37,6 +38,25 @@ The different parameters you can set up on this site are:
 - **Only assign the role after a member has completed Discord's Membership Screening**: The autorole will only assign
   the set role after member has completed the server's Membership Screening.
 
-### Retroactive full scan
+The settings above apply to all of the configured roles together: a member who qualifies is given every one of them they are missing, and a member who does not qualify is given none of them.
 
-This feature is only available for premium users and it scans the server completely, assigning the autorole to the eligible members (if they don't have the role already).
+### Multiple Autoroles
+
+{{< callout context="premium" title="Premium: Multiple Autoroles" icon="outline/sparkles" >}}
+
+Assigning more than one autorole is a [premium](/docs/welcome/premium) feature.
+
+If a server loses premium, the extra roles are dropped from the configuration and the first role in the list keeps being assigned on its own.
+Roles already handed out to members are not removed.
+
+{{< /callout >}}
+
+When several roles are configured, YAGPDB adds them in a single edit to the member.
+If that edit fails because a role cannot be assigned, for example because it was moved above the bot's highest role or deleted, the bot retries the roles one at a time so the others still go through, and then drops the role that failed:
+
+- If it was the first role in the list, autorole is turned off entirely.
+- If it was one of the extra roles, only that role is removed and the rest keep working.
+
+### Retroactive Full Scan
+
+This feature is only available for premium users and it scans the server completely, assigning the autoroles to the eligible members (if they don't have them already).

@@ -43,6 +43,8 @@ You have two options to upload sounds:
 Click on _Choose file_ and select an audio file to upload.
 All types of sound files, including videos with soundtracks, are supported.
 
+A sound can be at most 10MB and 10 minutes long.
+
 #### Specify a URL
 
 You can also specify a sound URL instead of uploading one.

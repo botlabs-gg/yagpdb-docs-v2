@@ -71,11 +71,11 @@ A premium server unlocks the following benefits:
 
 ### Reddit
 
-- Increase maximum Reddit feeds per guild from 100 to 1000 (`GuildMaxFeedsPremium`).
+- Increase maximum Reddit feeds per guild from 20 to 1000 (`GuildMaxFeedsPremium`).
 
 ### RSS
 
-- Increase maximum RSS feeds per guild from 2 to 10.
+- Increase maximum active RSS feeds per guild from 5 to 25.
 - Replace the built-in post announcement with your own [custom announcement](/docs/notifications/rss#custom-announcements) template.
 
 ### Rolemenu
@@ -93,9 +93,15 @@ A premium server unlocks the following benefits:
 
 - Increase maximum sounds saved to a guild from 50 to 250 (`MaxGuildSoundsPremium`).
 
+### Twitch
+
+- Increase maximum active Twitch feeds per guild from 5 to 25 (`GuildMaxEnabledFeedsPremium`).
+- Replace the built-in announcement with your own
+  [custom announcement](/docs/notifications/twitch#custom-announcement-message) template.
+
 ### YouTube
 
-- Increase maximum YouTube feeds per guild from 50 to 250 (`GuildMaxFeedsPremium`).
+- Increase maximum active YouTube feeds per guild from 10 to 250 (`GuildMaxEnabledFeedsPremium`).
 
 {{< callout context="danger" title="Danger: Disabled Features" icon="outline/alert-octagon" >}}
 

@@ -31,7 +31,7 @@ From here you can disable, enable or delete existing feeds, as well as edit them
 
 {{< callout context="caution" title="Warning: Maximum Number of Feeds" icon="outline/info-circle" >}}
 
-You cannot have more than 2 active RSS feeds at a time (10 with [Premium](/docs/welcome/premium)).
+You cannot have more than 5 active RSS feeds at a time (25 with [Premium](/docs/welcome/premium)).
 If you have that many feeds active, you cannot add more until you disable or delete at least one of those.
 
 {{< /callout >}}

@@ -20,6 +20,10 @@ Various limits in YAGPDB custom commands (CC) for smooth functioning of the bot 
 - **Memory per execution:** 200MB/500MB (free/prem). A script that allocates more than this is stopped.
 - **Memory per `/customcommands eval`:** 40MB/100MB (free/prem)
 - **Single value size:** 1MB. Formatting or encoding a value larger than this fails with `Value is too large (max 1MB)`.
+- **Cost of storing a value:** the methods that put a value into a container (`Set`, `Append`, `AppendSlice`,
+  `Add`, `AddSlice` and `Merge`) are charged for the size of what you insert rather than counting as a single
+  operation. Building a slice or dict one element at a time stays cheap, but repeatedly re-storing a large
+  value inside itself runs out of operations instead of running forever.
 
 ## Interaction Triggers
 
@@ -43,6 +47,8 @@ Limits on the custom commands that register themselves with Discord.
 
 - **Calls per CC:** 1/10 (free/prem) -> counter key "runcc"
 - **Delay limit:** int64 limit (292 years)
+- **Data size:** the data you pass along is subject to the 1MB single value size limit and fails with
+  `ExecData is too big` when it is larger.
 - There can only be 1 per server per key
 
 ### cancelScheduledUniqueCC
@@ -52,6 +58,8 @@ Limits on the custom commands that register themselves with Discord.
 ## Context
 
 - **Max file size (complexMessage):** 100kB
+- **jsonToSdict:** charged against the memory limit for what the decoded maps and slices occupy, not just the
+  length of the string you pass in. A short string describing deeply nested structures can therefore cost a lot.
 - **joinStr max string length:** 1000kB
 - **sendDM:** 1 call per CC -> counter key "send_dm"
 - **sendTemplate/sendTemplateDM:** 3 calls per CC -> counter key "exec_child"

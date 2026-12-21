@@ -38,6 +38,11 @@ Each message type has its own builder, and the **Live preview** pane on the righ
 
 Both message types support adding interactive components such as buttons and select menus.
 
+A Components V2 message can also use **collapsibles**, which fold their contents away behind a label,
+and **overflow menus**, a compact button that opens a list of actions.
+An overflow menu can stand on its own like a button, or sit in a section as its accessory alongside
+the existing button and thumbnail options.
+
 When the message is sent, YAGPDB adds the `templates-` prefix to each component's custom ID (unless you set one yourself).
 This lets the component trigger a [**Component** type custom command](/docs/custom-commands/commands#component), so you can wire up buttons and menus to run your own code.
 
@@ -73,6 +78,10 @@ The editor validates your message before sending and will report a clear error i
 - Embed, button, thumbnail, and media URLs must start with `http://`, `https://`, or `attachment://`.
 - Up to 5 action rows; a select menu must occupy its own action row.
 - Components V2 messages: at least one component, at most 40 components total.
+- Overflow menus are only available on Components V2 messages.
+- A collapsible holds between 1 and 10 items, and each item needs a label of at most 100 characters.
+- An overflow menu holds at most 8 items across all of its groups, each with a label of at most 80 characters.
+- Towards the 40 component total, a collapsible's items are free but an overflow menu's items each count.
 
 {{< callout context="caution" title="Warning: Rate limit" icon="outline/info-circle" >}}
 

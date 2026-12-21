@@ -225,6 +225,18 @@ Modals can have multiple text input fields, which allow users to input text in a
 {{ sendModal $modal }}
 ```
 
+### Other Modal Components
+
+A modal built with [modalBuilder](/docs/reference/templates/functions#modalbuilder) is not limited to text inputs.
+It can also hold a [select menu](/docs/reference/templates/functions#cmenu),
+a [checkbox](/docs/reference/templates/functions#ccheckbox),
+a [checkbox group](/docs/reference/templates/functions#ccheckboxgroup),
+a [radio group](/docs/reference/templates/functions#cradiogroup)
+and a [color picker](/docs/reference/templates/functions#ccolorpicker).
+Each of these has to be wrapped in a [label](/docs/reference/templates/functions#clabel).
+
+A color picker submits its color as a number, which is `nil` when the picker was optional and left empty.
+
 ## Parsing an Interaction
 
 Custom Commands with the [Message Component](/docs/custom-commands/commands#component) or [Modal Submission](/docs/custom-commands/commands#modal) trigger allow you to take action upon the press of a button, use of a select menu, or completion of a modal form.

@@ -790,6 +790,50 @@ See [`sendModal`](#sendmodal) for more detail.
 
 [modals]: https://docs.discord.com/developers/interactions/receiving-and-responding#interaction-response-object-modal
 
+#### coverflowMenu
+
+```yag
+{{ $overflowMenu := coverflowMenu "list of overflow menu values" }}
+```
+
+Creates an overflow menu, a compact button that opens a list of actions.
+It can be used anywhere a button can, and as a section's accessory.
+
+`values` may be an sdict or a list of key-value pairs with either of the following keys, but not both:
+
+- `items`: A slice of items, for a menu with a single unlabelled group.
+- `groups`: A slice of sdicts, for a menu whose items are split into labelled groups, each with the following keys:
+  - `label`: An optional heading for the group. Max 80 characters.
+  - `items`: The group's items, at least one.
+
+A menu holds between 1 and 8 groups, and at most 8 items in total across all of them.
+Each item is an sdict with the following keys:
+
+- `label`: The item's text. Required, between 1 and 80 characters.
+- `description`: An optional line below the label. Max 100 characters.
+- `custom_id`: A unique identifier, required unless the item is a link.
+- `style`: The item's style, one of `default` (also `primary` or `secondary`), `danger` (also `destructive` or `red`),
+  or `link` (also `url`). Defaults to `default`.
+- `link`: The URL to open. Required for link items, and not allowed on any other style.
+- `emoji`: An optional emoji shown beside the label.
+- `disabled`: An optional bool.
+
+Clicking an item triggers the custom command the same way a button does, with
+[`.IsMenuAction`](/docs/reference/custom-interactions) set instead of `.IsButton`.
+
+##### Example
+
+```yag
+{{ $menu := coverflowMenu "groups" (cslice
+  (sdict "label" "Manage" "items" (cslice
+    (sdict "label" "Edit" "custom_id" "edit")
+    (sdict "label" "Delete" "custom_id" "delete" "style" "danger")))
+  (sdict "items" (cslice
+    (sdict "label" "Docs" "style" "link" "link" "https://docs.yagpdb.xyz")))) }}
+
+{{ sendMessage nil (complexMessage "components" (componentBuilder "interactive_components" $menu)) }}
+```
+
 #### deleteInteractionResponse
 
 ```yag
@@ -843,7 +887,7 @@ Components V2 provides a new way to create interactive and visually appealing me
 A `componentBuilder` simplifies building Discord's ComponentsV2 in custom commands.
 
 ```yag
-{{ $component := componentBuilder (sdict [text] [section] [gallery] [file] [separator] [container] [buttons] [menus] [interactive_components] [allowed_mentions] [reply] [silent] [ephemeral]) }}
+{{ $component := componentBuilder (sdict [text] [section] [gallery] [file] [separator] [container] [collapsible] [buttons] [menus] [interactive_components] [allowed_mentions] [reply] [silent] [ephemeral]) }}
 ```
 
 Returns a complex message object with the given components.
@@ -851,13 +895,16 @@ Returns a complex message object with the given components.
 All keys are optional, but the Discord API will reject completey empty messages, so some content is required.
 
 - `text`: A string or a slice of strings.
-- `section`: A layout block that shows text with one mandatory accessory: either a button or a thumbnail with the following keys:
+- `section`: A layout block that shows text with exactly one accessory: a button, a thumbnail or an overflow menu, with the following keys:
   - `text`: A string or a slice of strings.
   - `button`: A [button object](#cbutton).
+  - `overflow_menu`: An [overflow menu object](#coverflowmenu).
   - `thumbnail`: An sdict with the following keys:
     - `media`: A string.
     - `description`: A string.
     - `spoiler`: A bool.
+    - `size`: Optional size of the thumbnail, one of `large_responsive` (0), `large` (1), `medium_responsive` (2),
+      `medium` (3) or `small` (4). Defaults to `large_responsive`.
 - `gallery`: Displays one or more media items with optional descriptions and spoiler flags with the following keys:
   - `media`: A string.
   - `description`: A string.
@@ -877,6 +924,13 @@ Contains the following keys:
   - `components`: A [componentBuilder](#componentbuilder) or a slice thereof.
   - `color`: hex accent color (optional).
   - `spoiler`: hides content until revealed (optional).
+- `collapsible`: A block of foldable items the reader can expand, with the following key:
+  - `items`: A slice of 1 to 10 sdicts, each with the following keys:
+    - `label`: The item's header. Required, between 1 and 100 characters.
+    - `description`: An optional line below the label. Max 100 characters.
+    - `expanded`: An optional bool for whether the item starts open. Defaults to false.
+    - `components`: The components inside the item, at least one.
+      Only action rows, sections, text, galleries, files and separators are allowed.
 - `buttons`: Interactive [buttons](#cbutton) users can click.
   Can be single or multiple.
 - `menus`: Interactive [menus](#cmenu)s users can select from.
@@ -1022,6 +1076,23 @@ Returns a checkbox group component for use in modals.
   - `value`: the value that will be sent when the checkbox is checked.
   - `description`: the optional description for the checkbox. Max 100 characters.
   - `default`: optional bool for whether the checkbox is checked by default.
+
+#### ccolorPicker
+
+```yag
+{{ $colorPicker := ccolorPicker (values...) }}
+```
+
+Returns a color picker component for use in modals.
+
+`values` may be an sdict or a list of key-value pairs with the following keys:
+
+- `custom_id`: a unique identifier for the color picker. Required.
+- `required`: optional bool for whether a color must be picked.
+- `default`: the optional color selected when the modal opens.
+
+On submit the picked color arrives as a number.
+It is `nil` when the picker is optional and the user left it empty.
 
 #### cradioGroup
 

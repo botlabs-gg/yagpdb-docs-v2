@@ -72,6 +72,8 @@ A premium server unlocks the following benefits:
 ### Reddit
 
 - Increase maximum Reddit feeds per guild from 20 to 1000 (`GuildMaxFeedsPremium`).
+- Filter each feed by flair, word or phrase.
+  See [Reddit filters](/docs/notifications/reddit#filters).
 
 ### RSS
 

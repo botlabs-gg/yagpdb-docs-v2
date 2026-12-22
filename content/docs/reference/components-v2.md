@@ -43,13 +43,17 @@ Can be a string or a slice of strings.
 
 ### Section
 
-A layout block that shows text with one mandatory accessory: either a button a thumbnail.
+A layout block that shows text with exactly one accessory: a button, a thumbnail or an overflow menu.
 
 `text`: A string, or slice of strings.
 
 `button`: [Button](/docs/reference/templates/functions#cbutton)
 
-`thumbnail`: sdict with keys media, description, spoiler
+`overflow_menu`: [Overflow menu](/docs/reference/templates/functions#coverflowmenu)
+
+`thumbnail`: sdict with keys media, description, spoiler, size
+
+`size` is optional and accepts `large_responsive` (the default), `large`, `medium_responsive`, `medium` or `small`.
 
 ###### Example
 
@@ -158,6 +162,71 @@ Groups multiple components with optional styling.
 ```
 
 ![example of container](container.png)
+
+### Collapsible
+
+A block of foldable items.
+Each item shows its label, and the reader expands it to see the components inside.
+Useful for long messages where most readers only care about one part.
+
+`items`: A slice of 1 to 10 sdicts, each with:
+
+- `label`: the item's header, between 1 and 100 characters
+- `description`: an optional line under the label, max 100 characters
+- `expanded`: optional bool, whether the item starts open
+- `components`: the components inside, at least one
+
+An item can only hold action rows, sections, text, galleries, files and separators.
+Containers and nested collapsibles are not allowed.
+
+```yag
+{{ $collapsible := componentBuilder
+    "collapsible" (sdict
+        "items" (cslice
+            (sdict
+                "label" "Ingredients"
+                "expanded" true
+                "components" (componentBuilder "text" "`200g` pasta sheets\n`500g` minced beef")
+            )
+            (sdict
+                "label" "Method"
+                "description" "Takes about an hour"
+                "components" (componentBuilder "text" "1. Boil pasta\n2. Cook beef\n3. Layer and bake")
+            )
+        )
+    )
+}}
+```
+
+### Overflow Menu
+
+A compact button that opens a list of actions, so a message can offer more
+choices than its five button slots allow.
+See [coverflowMenu](/docs/reference/templates/functions#coverflowmenu).
+
+- Items can be grouped under optional headings with `groups`, or listed flat with `items`
+
+- Between 1 and 8 groups, and at most 8 items across all of them
+
+- Usable anywhere a button is, and as a section's accessory
+
+- Clicking an item triggers your command with `.IsMenuAction` set instead of `.IsButton`
+
+```yag
+{{ $overflow := componentBuilder
+    "interactive_components" (coverflowMenu
+        "groups" (cslice
+            (sdict "label" "Servings" "items" (cslice
+                (sdict "label" "Halve" "custom_id" "halve")
+                (sdict "label" "Double" "custom_id" "double")
+            ))
+            (sdict "items" (cslice
+                (sdict "label" "Start over" "custom_id" "reset" "style" "danger")
+            ))
+        )
+    )
+}}
+```
 
 ### Buttons
 

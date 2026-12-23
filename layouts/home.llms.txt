@@ -1,0 +1,27 @@
+{{- /*
+  /llms.txt - an index of the site for LLM agents. See https://llmstxt.org/
+
+  Lists every page with its frontmatter description, grouped by top-level section, so an
+  agent can pick the right page to fetch rather than guessing from a URL. Each linked page
+  is also available as Markdown by appending 'index.md' to its URL.
+*/ -}}
+# {{ site.Title }}
+
+> Documentation for YAGPDB, a Discord bot offering moderation, notification feeds, role
+> management and a custom command system built on a Go-template-derived scripting language.
+
+Every page listed here is also served as Markdown at the same URL with `index.md` appended,
+for example `{{ site.BaseURL }}docs/reference/templates/functions/index.md`.
+The full text of the site is available at `{{ site.BaseURL }}llms-full.txt`, and the list of
+valid custom command template functions at `{{ site.BaseURL }}template-functions.json`.
+
+{{ range site.Sections -}}
+## {{ .Title }}
+
+{{ with .Description }}{{ . }}
+{{ end }}Section index: {{ .Permalink }}
+
+{{ range (sort (where .RegularPagesRecursive "Type" "!=" "redirect") "Weight") -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end }}
+{{ end -}}

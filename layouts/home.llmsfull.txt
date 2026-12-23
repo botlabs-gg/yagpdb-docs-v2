@@ -1,0 +1,17 @@
+{{- /*
+  /llms-full.txt - the whole site as one Markdown document, for agents that would rather
+  take the corpus in a single fetch than crawl it page by page.
+
+  Shares its per-page rendering with the per-page .md output via the page-markdown partial,
+  so the two can never drift apart.
+*/ -}}
+{{- /*
+  Pages are separated by a long rule rather than the usual '---' because content uses
+  '---' as a thematic break in 21 places, which would make page boundaries ambiguous to
+  anything chunking this file.
+*/ -}}
+{{- range (sort (where site.RegularPages "Type" "!=" "redirect") "Weight") }}
+{{ partial "page-markdown.html" . }}
+
+------------------------------------------------------------------------
+{{ end -}}

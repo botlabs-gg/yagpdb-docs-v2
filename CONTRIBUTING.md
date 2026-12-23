@@ -72,6 +72,34 @@ npm run build && npm run preview
 
 This will build the site, execute the highlighting post-processor, and run a local server on `http://localhost:4173`.
 
+#### Machine-Readable Output
+
+Alongside the HTML, the build emits a few files aimed at LLM agents rather than people.
+You do not need to maintain these by hand, but it is worth knowing they exist:
+
+| Path                       | Contents                                                          |
+| -------------------------- | ----------------------------------------------------------------- |
+| `/llms.txt`                | An index of every page with its frontmatter description.           |
+| `/llms-full.txt`           | The whole site as one Markdown document.                           |
+| `<page>/index.md`          | Each page as Markdown, linked from its HTML as `rel="alternate"`.  |
+| `/template-functions.json` | Every template function name, taken from the functions reference.  |
+
+Two things follow from this. Give every new page a `description` in its frontmatter, since
+that is what `/llms.txt` lists. And if you add a shortcode, teach
+`layouts/_partials/page-markdown.html` how to render it as Markdown, or it will be dropped
+from the agent-facing output.
+
+When syncing the docs to a new bot release, run the function drift check against a local
+checkout of the bot:
+
+```shellsession
+npm run build
+npm run check-functions -- ../yagpdb
+```
+
+It reports functions the bot registers that the reference page does not document, and vice
+versa. It is not part of CI, which has no checkout of the bot.
+
 #### Committing Your Changes
 
 Once you are happy with your changes and ensured that the page builds without errors, you can commit your changes.

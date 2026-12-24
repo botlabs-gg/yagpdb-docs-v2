@@ -6,9 +6,10 @@
   functions reference so an agent can confirm a name exists, and jump straight to its
   anchor, before suggesting it.
 
-  Derived from the docs rather than from the bot source so the list always agrees with the
-  page an agent reads. scripts/check-template-functions.mjs diffs it against the bot's own
-  registration maps to catch drift.
+  Derived from the docs rather than from the bot source, so the list always agrees with the
+  page an agent reads. That does mean a function the bot registers but the reference does
+  not document will be absent here too; keeping the reference complete is the existing
+  job of the release sync, not of this file.
 */ -}}
 {{- $page := site.GetPage "/docs/reference/templates/functions" -}}
 {{- $functions := slice -}}

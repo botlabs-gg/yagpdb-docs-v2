@@ -74,12 +74,10 @@ This will build the site, execute the highlighting post-processor, and run a loc
 
 #### Machine-Readable Output
 
-
-Two things follow from this. Give every new page a `description` in its frontmatter, since
-that is what `/llms.txt` lists. And if you add a shortcode, teach
-`layouts/_partials/page-markdown.html` how to render it as Markdown, or it will be dropped
-from the agent-facing output.
-
+Alongside the HTML, the build emits a plain-Markdown rendition of every page for LLM agents, plus an index of the site.
+Two rules follow for contributors.
+Give every new page a `description` in its frontmatter, since that is what the index lists.
+And if you add a shortcode, teach `layouts/_partials/page-markdown.html` how to render it as Markdown, or it will be dropped from the agent-facing output.
 
 #### Committing Your Changes
 

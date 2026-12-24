@@ -89,16 +89,6 @@ that is what `/llms.txt` lists. And if you add a shortcode, teach
 `layouts/_partials/page-markdown.html` how to render it as Markdown, or it will be dropped
 from the agent-facing output.
 
-When syncing the docs to a new bot release, run the function drift check against a local
-checkout of the bot:
-
-```shellsession
-npm run build
-npm run check-functions -- ../yagpdb
-```
-
-It reports functions the bot registers that the reference page does not document, and vice
-versa. It is not part of CI, which has no checkout of the bot.
 
 #### Committing Your Changes
 

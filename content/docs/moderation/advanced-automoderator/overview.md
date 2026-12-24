@@ -1,6 +1,7 @@
 +++
 title = "Overview"
 weight = 431
+description = "A sophisticated automoderator system, allowing for more complex configurations than basic automoderator."
 +++
 
 A sophisticated automoderator system, allowing for more complex configurations than basic automoderator.
@@ -92,7 +93,7 @@ A rule may not consist of more than 25 rule parts.
 ### Rule Parts
 
 {{< card-grid >}}
-{{< link-card title="Triggers" href="../triggers/" >}}
-{{< link-card title="Conditions" href="../conditions/" >}}
-{{< link-card title="Effects" href="../effects/" >}}
+{{< link-card title="Triggers" href="/docs/moderation/advanced-automoderator/triggers/" >}}
+{{< link-card title="Conditions" href="/docs/moderation/advanced-automoderator/conditions/" >}}
+{{< link-card title="Effects" href="/docs/moderation/advanced-automoderator/effects/" >}}
 {{< /card-grid >}}

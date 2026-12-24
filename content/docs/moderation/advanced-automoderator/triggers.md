@@ -1,6 +1,7 @@
 +++
 title = 'Triggers'
 weight = 432
+description = 'Triggers define when an Advanced Automoderator rule should be checked.'
 +++
 
 Triggers define when a rule should be checked.

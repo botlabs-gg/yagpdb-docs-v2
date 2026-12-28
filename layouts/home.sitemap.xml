@@ -1,0 +1,27 @@
+{{- /*
+  Root sitemap.
+
+  The theme only ships 'section.sitemap.xml', which emits a sitemap per section and leaves
+  the root 404ing even though robots.txt advertises it. This template covers the whole site
+  in one document; the per-section sitemaps are kept as-is.
+*/ -}}
+{{- $pages := where site.Pages "Kind" "in" (slice "home" "section" "page") -}}
+{{- $pages = where $pages "Params.sitemap_exclude" "!=" true -}}
+{{- $pages = where $pages "Type" "!=" "redirect" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range $pages }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ safeHTML (.Lastmod.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
+    {{- end }}
+    {{- with .Sitemap.ChangeFreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- end }}
+    {{- if ge .Sitemap.Priority 0.0 }}
+    <priority>{{ .Sitemap.Priority }}</priority>
+    {{- end }}
+  </url>
+{{- end }}
+</urlset>

@@ -1,0 +1,93 @@
+{{- /*
+  Renders a page as plain Markdown for consumption by LLM agents.
+
+  Returns a string. Used by 'single.markdown.md' (per-page /index.md) and by
+  'home.llmsfull.txt' (the whole-corpus dump).
+
+  This works from .RawContent rather than .Content on purpose. .Content is HTML, and
+  reproducing Markdown from it would mean writing Markdown variants of all five render
+  hooks in layouts/_default/_markup/, including faithful table reconstruction.
+  .RawContent is already the Markdown the author wrote, so links, tables and fenced code
+  blocks survive untouched. The only thing it does not resolve is shortcodes, and the site
+  uses just four of them.
+
+  @param {page} . The page to render.
+  @returns {string}
+*/ -}}
+
+{{- $p := . -}}
+{{- $body := $p.RawContent -}}
+
+{{- /* Drop the summary divider; it is a build directive, not content. */ -}}
+{{- $body = replaceRE `(?m)^<!--more-->\s*$` "" $body -}}
+
+{{- /*
+  Resolve page-relative references. Co-located images are published at the section level
+  (/docs/notifications/reddit.png) while the page itself lives one level deeper
+  (/docs/notifications/reddit/), so './reddit.png' would otherwise resolve to a 404.
+*/ -}}
+{{- with $p.File -}}
+  {{- $body = replaceRE `\]\(\./` (printf "](/%s" .Dir) $body -}}
+{{- end -}}
+
+{{- /*
+  callout -> bold lead-in. The 'context' parameter is dropped because every title already
+  states the severity in words ("Note: ...", "Warning: ...", "Tip: ..."), so it carries no
+  information the text does not. Matches are rewritten one at a time rather than with a
+  single replaceRE so that escaped quotes inside a title can be unescaped without touching
+  the legitimate \" sequences that appear in code samples elsewhere on the site.
+*/ -}}
+{{- range $match := findRE `\{\{<\s*callout[^>]*>\}\}` $body -}}
+  {{- $title := "" -}}
+  {{- with findRESubmatch `title="((?:[^"\\]|\\.)*)"` $match 1 -}}
+    {{- $title = index (index . 0) 1 -}}
+  {{- end -}}
+  {{- $replacement := "" -}}
+  {{- with $title -}}
+    {{- $replacement = printf "**%s**" (replace . `\"` `"`) -}}
+  {{- end -}}
+  {{- $body = replace $body $match $replacement -}}
+{{- end -}}
+{{- $body = replaceRE `\{\{<\s*/\s*callout\s*>\}\}` "" $body -}}
+
+{{- /* link-card -> list item. Two parameter orders are in use. */ -}}
+{{- $body = replaceRE `\{\{<\s*link-card\s+title="([^"]*)"\s+href="([^"]*)"\s*>\}\}` "- [$1]($2)" $body -}}
+{{- $body = replaceRE `\{\{<\s*link-card\s+href="([^"]*)"\s+description="([^"]*)"\s*>\}\}` "- [$2]($1)" $body -}}
+
+{{- /* card-grid is pure layout. */ -}}
+{{- $body = replaceRE `\{\{<\s*/?\s*card-grid\s*>\}\}` "" $body -}}
+
+{{- /* youtube -> the plain watch URL. */ -}}
+{{- $body = replaceRE `\{\{<\s*youtube\s+([A-Za-z0-9_-]+)\s*>\}\}` "https://www.youtube.com/watch?v=$1" $body -}}
+
+{{- /*
+  Resolve internal links to absolute URLs.
+
+  By convention the site writes internal links as content file paths, for example
+  /docs/moderation/logging, and layouts/_default/_markup/render-link.html maps them to the
+  published URL (/docs/moderation/message-logs/) via .GetPage. Permalinks are built from
+  the page title, not the filename, so the two differ on several pages and a reader of the
+  raw Markdown would hit a 404. Resolve them here the same way the render hook does.
+
+  A destination .GetPage cannot resolve is left untouched: it is already a published URL,
+  an image, or an external link.
+*/ -}}
+{{- range $match := findRESubmatch `\]\((/[^)\s#]*)((?:#[^)\s]*)?)\)` $body -}}
+  {{- $whole := index $match 0 -}}
+  {{- $path := index $match 1 -}}
+  {{- $fragment := index $match 2 -}}
+  {{- with $p.GetPage $path -}}
+    {{- $body = replace $body $whole (printf "](%s%s)" .Permalink $fragment) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Collapse the blank-line runs the removals leave behind. */ -}}
+{{- $body = replaceRE `\n{3,}` "\n\n" $body -}}
+
+{{- $header := printf "# %s\n" $p.Title -}}
+{{- with $p.Description -}}
+  {{- $header = printf "%s\n> %s\n" $header . -}}
+{{- end -}}
+{{- $header = printf "%s\nSource: %s\n" $header $p.Permalink -}}
+
+{{- return printf "%s\n%s" $header (trim $body "\n") -}}

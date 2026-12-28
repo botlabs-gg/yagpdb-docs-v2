@@ -1,0 +1,84 @@
+{{- /*
+  /template-functions.json - the set of valid custom command template function names.
+
+  Hallucinated function names are the most common failure when an LLM writes a YAGPDB
+  custom command, and prose is not checkable. This extracts the h4 headings from the
+  functions reference so an agent can confirm a name exists, and jump straight to its
+  anchor, before suggesting it.
+
+  Derived from the docs rather than from the bot source, so the list always agrees with the
+  page an agent reads. That does mean a function the bot registers but the reference does
+  not document will be absent here too; keeping the reference complete is the existing
+  job of the release sync, not of this file.
+*/ -}}
+{{- $page := site.GetPage "/docs/reference/templates/functions" -}}
+{{- $functions := slice -}}
+{{- $methods := slice -}}
+{{- $skipped := slice -}}
+
+{{- if $page -}}
+  {{- $category := "" -}}
+  {{- $subcategory := "" -}}
+  {{- $inFence := false -}}
+
+  {{- range $line := split $page.RawContent "\n" -}}
+    {{- if hasPrefix $line "```" -}}
+      {{- $inFence = not $inFence -}}
+    {{- else if not $inFence -}}
+
+      {{- /*
+        Functions are h4 throughout, with one exception: componentBuilder is an h3 because
+        its own sub-functions are nested beneath it. Classify by the shape of the heading
+        text rather than by level, since category headings are Title Case and function
+        names are camelCase, so the two never collide.
+      */ -}}
+      {{- $heading := "" -}}
+      {{- $level := 0 -}}
+      {{- if hasPrefix $line "#### " -}}
+        {{- $heading = strings.TrimPrefix "#### " $line | strings.TrimSpace -}}
+        {{- $level = 4 -}}
+      {{- else if hasPrefix $line "### " -}}
+        {{- $heading = strings.TrimPrefix "### " $line | strings.TrimSpace -}}
+        {{- $level = 3 -}}
+      {{- else if hasPrefix $line "## " -}}
+        {{- $heading = strings.TrimPrefix "## " $line | strings.TrimSpace -}}
+        {{- $level = 2 -}}
+      {{- end -}}
+
+      {{- if $level -}}
+        {{- $isFunction := findRE `^[a-z][A-Za-z0-9_]*$` $heading -}}
+        {{- $isMethod := findRE `^[A-Z][A-Za-z0-9]*\.[A-Za-z0-9]+$` $heading -}}
+        {{- $entry := dict
+              "name" $heading
+              "category" $category
+              "subcategory" $subcategory
+              "url" (printf "%s#%s" $page.Permalink (anchorize $heading))
+        -}}
+        {{- if $isFunction -}}
+          {{- $functions = $functions | append $entry -}}
+          {{- if eq $level 3 -}}{{- $subcategory = "" -}}{{- end -}}
+        {{- else if $isMethod -}}
+          {{- $methods = $methods | append $entry -}}
+        {{- else if eq $level 2 -}}
+          {{- $category = $heading -}}
+          {{- $subcategory = "" -}}
+        {{- else if eq $level 3 -}}
+          {{- $subcategory = $heading -}}
+        {{- else -}}
+          {{- $skipped = $skipped | append $heading -}}
+        {{- end -}}
+      {{- end -}}
+
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- dict
+      "source" (cond (ne $page nil) $page.Permalink "")
+      "description" "Template functions available in YAGPDB custom commands. Extracted from the functions reference page at build time; a name absent from this list is not a valid function."
+      "counts" (dict "functions" (len $functions) "methods" (len $methods))
+      "functions" $functions
+      "methods" $methods
+      "notIndexed" $skipped
+    | jsonify (dict "indent" "  ")
+-}}

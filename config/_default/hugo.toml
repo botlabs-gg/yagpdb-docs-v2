@@ -15,7 +15,8 @@ defaultContentLanguageInSubdir = false
   enable = true
 
 [outputs]
-  home = ["HTML", "RSS", "searchIndex"]
+  home = ["HTML", "RSS", "searchIndex", "SITEMAP", "llms", "llmsFull", "functionList"]
+  page = ["HTML", "markdown"]
   section = ["HTML", "RSS", "SITEMAP"]
 
 [outputFormats.searchIndex]
@@ -31,6 +32,29 @@ defaultContentLanguageInSubdir = false
   isPlainText = true
   noUgly = true
   rel = "sitemap"
+
+# Plain-text renditions of the site for LLM agents.
+# 'llms' is an index of every page; 'llmsFull' is the whole corpus inlined.
+# See https://llmstxt.org/ for the convention.
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.llmsFull]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+
+# Machine-checkable list of template function names, extracted from the functions
+# reference page so that an agent can verify a function exists before suggesting it.
+[outputFormats.functionList]
+  mediaType = "application/json"
+  baseName = "template-functions"
+  isPlainText = true
+  notAlternative = true
 
 [sitemap]
   changefreq = "monthly"

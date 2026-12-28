@@ -2,4 +2,4 @@
 
 **Terms**
 
-- [ ] I have read and understood this project's [Contributing Guidelines](CONTRIBUTING.md)
+- [ ] I have read and understood this project's [Contributing Guidelines](https://github.com/botlabs-gg/yagpdb-docs-v2/blob/master/CONTRIBUTING.md)

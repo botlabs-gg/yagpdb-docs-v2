@@ -113,7 +113,7 @@ Like the header, the body should be written in the imperative mood, as if you we
 
 The footer is optional and should be used to reference issues or pull requests that are related to the commit.
 You can also use it to close issues or pull requests by inserting `Closes #<issue-number>` or `Fixes #<issue-number>`.
-This is also the place where you can add a `Signed-off-by` line, certifying that you have the right to submit the code under [the license](../LICENSE) we publish this documentation under.
+This is also the place where you can add a `Signed-off-by` line, certifying that you have the right to submit the code under [the license](LICENSE) we publish this documentation under.
 
 ```txt
 Signed-off-by: John Doe <john@doe.com>

@@ -2,9 +2,13 @@
   /template-functions.json - the set of valid custom command template function names.
 
   Hallucinated function names are the most common failure when an LLM writes a YAGPDB
-  custom command, and prose is not checkable. This extracts the h4 headings from the
-  functions reference so an agent can confirm a name exists, and jump straight to its
+  custom command, and prose is not checkable. This extracts the function headings from
+  the functions reference so an agent can confirm a name exists, and jump straight to its
   anchor, before suggesting it.
+
+  Scope is the functions reference only. Built-in actions and operators (if, range, with,
+  eq, and, or, ...) are documented on the syntax page instead, and the description says so;
+  an agent told this list is exhaustive would reject the most common code in the language.
 
   Derived from the docs rather than from the bot source, so the list always agrees with the
   page an agent reads. That does mean a function the bot registers but the reference does
@@ -14,7 +18,6 @@
 {{- $page := site.GetPage "/docs/reference/templates/functions" -}}
 {{- $functions := slice -}}
 {{- $methods := slice -}}
-{{- $skipped := slice -}}
 
 {{- if $page -}}
   {{- $category := "" -}}
@@ -27,14 +30,17 @@
     {{- else if not $inFence -}}
 
       {{- /*
-        Functions are h4 throughout, with one exception: componentBuilder is an h3 because
-        its own sub-functions are nested beneath it. Classify by the shape of the heading
-        text rather than by level, since category headings are Title Case and function
-        names are camelCase, so the two never collide.
+        Functions are mostly h4, but componentBuilder is an h3 with its methods nested
+        beneath it, and modalBuilder's methods are h5. Classify by the shape of the heading
+        text rather than by level: category headings are Title Case, function names are
+        camelCase, and methods are Type.Name with either case on the type.
       */ -}}
       {{- $heading := "" -}}
       {{- $level := 0 -}}
-      {{- if hasPrefix $line "#### " -}}
+      {{- if hasPrefix $line "##### " -}}
+        {{- $heading = strings.TrimPrefix "##### " $line | strings.TrimSpace -}}
+        {{- $level = 5 -}}
+      {{- else if hasPrefix $line "#### " -}}
         {{- $heading = strings.TrimPrefix "#### " $line | strings.TrimSpace -}}
         {{- $level = 4 -}}
       {{- else if hasPrefix $line "### " -}}
@@ -47,7 +53,7 @@
 
       {{- if $level -}}
         {{- $isFunction := findRE `^[a-z][A-Za-z0-9_]*$` $heading -}}
-        {{- $isMethod := findRE `^[A-Z][A-Za-z0-9]*\.[A-Za-z0-9]+$` $heading -}}
+        {{- $isMethod := findRE `^[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9]+$` $heading -}}
         {{- $entry := dict
               "name" $heading
               "category" $category
@@ -64,8 +70,6 @@
           {{- $subcategory = "" -}}
         {{- else if eq $level 3 -}}
           {{- $subcategory = $heading -}}
-        {{- else -}}
-          {{- $skipped = $skipped | append $heading -}}
         {{- end -}}
       {{- end -}}
 
@@ -73,12 +77,14 @@
   {{- end -}}
 {{- end -}}
 
+{{- $syntax := site.GetPage "/docs/reference/templates/syntax-and-data" -}}
+{{- $syntaxURL := cond (ne $syntax nil) $syntax.Permalink "" -}}
 {{- dict
       "source" (cond (ne $page nil) $page.Permalink "")
-      "description" "Template functions available in YAGPDB custom commands. Extracted from the functions reference page at build time; a name absent from this list is not a valid function."
+      "description" (printf "Functions YAGPDB provides to custom commands, extracted from the functions reference at build time. This list does not cover the built-in actions and operators of the template language (if, else, range, with, eq, ne, lt, le, gt, ge, and, or, not, and similar); those are valid and documented at %s. A name absent from both is not a valid function." $syntaxURL)
+      "builtinsReference" $syntaxURL
       "counts" (dict "functions" (len $functions) "methods" (len $methods))
       "functions" $functions
       "methods" $methods
-      "notIndexed" $skipped
     | jsonify (dict "indent" "  ")
 -}}

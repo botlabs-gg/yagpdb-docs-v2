@@ -81,6 +81,44 @@
   {{- end -}}
 {{- end -}}
 
+{{- /*
+  Resolve bare-relative destinations, such as 'functions#member' or 'command_overview.png',
+  using the same lookup order as the link render hook: a page, then a resource of this page,
+  then a resource of its section, then a global resource. Query strings such as
+  '?width=60vw' are display hints for the HTML theme and are dropped. A destination none of those
+  resolves is left alone; the one case on the site is a literal '[text](url)' example
+  inside inline code, which must not be rewritten.
+*/ -}}
+{{- range $match := findRESubmatch `\]\(([^)/#:\s][^):\s#?]*)(?:\?[^)\s#]*)?((?:#[^)\s]*)?)\)` $body -}}
+  {{- $whole := index $match 0 -}}
+  {{- $path := index $match 1 -}}
+  {{- $fragment := index $match 2 -}}
+  {{- $target := "" -}}
+  {{- with or ($p.GetPage $path) ($p.GetPage (strings.TrimRight "/" $path)) -}}
+    {{- $target = printf "%s%s" .Permalink $fragment -}}
+  {{- else with $p.Resources.Get $path -}}
+    {{- $target = .Permalink -}}
+  {{- else with and (ne $p.BundleType "leaf") $p.CurrentSection -}}
+    {{- with .Resources.Get $path -}}
+      {{- $target = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $target -}}
+    {{- with resources.Get $path -}}
+      {{- $target = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $target -}}
+    {{- $body = replace $body $whole (printf "](%s)" .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /*
+  Anything still root-relative is an image or a published URL the pass above had no page
+  for. Make it absolute too, so the output stands on its own outside the site.
+*/ -}}
+{{- $body = replaceRE `\]\(/([^/)])` (printf "](%s$1" site.BaseURL) $body -}}
+
 {{- /* Collapse the blank-line runs the removals leave behind. */ -}}
 {{- $body = replaceRE `\n{3,}` "\n\n" $body -}}
 
@@ -90,4 +128,8 @@
 {{- end -}}
 {{- $header = printf "%s\nSource: %s\n" $header $p.Permalink -}}
 
-{{- return printf "%s\n%s" $header (trim $body "\n") -}}
+{{- $body = trim $body "\n" -}}
+{{- if $body -}}
+  {{- $header = printf "%s\n%s" $header $body -}}
+{{- end -}}
+{{- return $header -}}

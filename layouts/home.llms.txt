@@ -10,10 +10,12 @@
 > Documentation for YAGPDB, a Discord bot offering moderation, notification feeds, role
 > management and a custom command system built on a Go-template-derived scripting language.
 
-Every page listed here is also served as Markdown at the same URL with `index.md` appended,
-for example `{{ site.BaseURL }}docs/reference/templates/functions/index.md`.
-The full text of the site is available at `{{ site.BaseURL }}llms-full.txt`, and the list of
-valid custom command template functions at `{{ site.BaseURL }}template-functions.json`.
+Every page on the site, section indexes included, is also served as Markdown at its URL
+with `index.md` appended, for example
+`{{ site.BaseURL }}docs/reference/templates/functions/index.md`.
+The full text of every content page is at `{{ site.BaseURL }}llms-full.txt`.
+It is over half a megabyte, well past 100k tokens, so prefer individual pages when you know which one you need.
+The custom command template functions are listed at `{{ site.BaseURL }}template-functions.json`.
 
 {{ range site.Sections -}}
 ## {{ .Title }}

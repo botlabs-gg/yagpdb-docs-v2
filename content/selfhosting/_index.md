@@ -1,4 +1,4 @@
 +++
-title = "Introduction"
+title = "Selfhosting"
 description = "Guide on selfhosting YAGPDB"
 +++

@@ -15,9 +15,9 @@ defaultContentLanguageInSubdir = false
   enable = true
 
 [outputs]
-  home = ["HTML", "RSS", "searchIndex", "SITEMAP", "llms", "llmsFull", "functionList"]
+  home = ["HTML", "RSS", "searchIndex", "SITEMAP", "llms", "llmsFull", "functionList", "markdown"]
   page = ["HTML", "markdown"]
-  section = ["HTML", "RSS", "SITEMAP"]
+  section = ["HTML", "RSS", "SITEMAP", "markdown"]
 
 [outputFormats.searchIndex]
   mediaType = "application/json"
